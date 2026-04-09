@@ -165,7 +165,7 @@ export function Ex({ children, number, _nested: nested }: ExProps): ReactNode {
       )}
     </>
   );
-  const elem = number ? <li data-marker={number}>{content}</li> : content;
+  const elem = <li data-marker={number || ""}>{content}</li>;
   return nested ? elem : <ol className="gloss-ex">{elem}</ol>;
 }
 
