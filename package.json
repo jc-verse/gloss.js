@@ -1,6 +1,6 @@
 {
   "name": "gloss.js",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Typesetting interlinear glosses on the web",
   "license": "MIT",
   "scripts": {

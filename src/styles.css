@@ -1,11 +1,5 @@
-.gloss-ex,
-.gloss-ex ol {
-  padding-left: 1em;
-}
-
 .gloss-ex li {
   list-style-type: attr(data-marker);
-  padding-left: 1em;
 }
 
 .gloss-ex-columns {

@@ -176,8 +176,20 @@ type ExLineProps = {
   readonly translation?: boolean;
 };
 
-Ex.Line = function Line(_props: ExLineProps) {
+Ex.Line = function Line(_props: ExLineProps): never {
   throw new Error("Ex.Line must be used inside an Ex");
 };
 
 (Ex.Line as { [kind]?: string })[kind] = "Ex.Line";
+
+Ex.Group = function Group({ children }: { children: ReactNode }): ReactNode {
+  return (
+    <ol className="gloss-ex">
+      {Children.map(children, (child, i) =>
+        isValidElement(child) && isEx(child)
+          ? cloneElement(child, { key: `group-${i}`, _nested: true })
+          : child,
+      )}
+    </ol>
+  );
+};
