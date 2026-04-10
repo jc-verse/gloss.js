@@ -45,7 +45,7 @@ function splitLineIntoWords(line: ReactNode): ReactNode[] {
 
     if (isValidElement(node)) {
       if (node.type === Fragment) {
-        return [{ kind: "node", node }];
+        return [{ kind: "node", node: wrapWithAll(node, wrappers) }];
       }
 
       return Children.toArray(
@@ -187,7 +187,11 @@ Ex.Group = function Group({ children }: { children: ReactNode }): ReactNode {
     <ol className="gloss-ex">
       {Children.map(children, (child, i) =>
         isValidElement(child) && isEx(child)
-          ? cloneElement(child, { key: `group-${i}`, _nested: true })
+          ? cloneElement(child, {
+              key: `group-${i}`,
+              number: child.props.number ?? `(${i + 1})`,
+              _nested: true,
+            })
           : child,
       )}
     </ol>
