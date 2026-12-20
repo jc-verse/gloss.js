@@ -2,7 +2,7 @@
   "name": "gloss.js",
   "version": "0.3.2",
   "description": "Typesetting interlinear glosses on the web",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "build": "tsc"
   },
